@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Empat Musim — Gardening Game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🌻 Kebun Empat Musim</div>
+    <div class="stat" id="coins" title="Koinmu">🪙 40</div>
+    <div class="stat" id="dayLabel">Hari 1 · Tahun 1</div>
+    <div class="stat" id="seasonLabel">🌱 Musim Semi</div>
+    <div class="stat" id="harvestCount">🌾 Panen: 0</div>
+    <div class="stat" id="starCount">⭐ 0</div>
+    <button id="muteBtn" class="mini-btn" type="button">🔊 Suara: hidup</button>
+    <button id="restartBtn" class="mini-btn" type="button">↺ Mulai lagi</button>
+  </header>
+
+  <section id="calendarBar" aria-label="Kalender musim">
+    <span class="cal-title">📅 Kalender Musim</span>
+    <span id="seasonStrip"></span>
+    <span id="weekStrip"></span>
+    <span class="panel-note" id="calendarNote"></span>
+  </section>
+
+  <main id="layout">
+    <section id="gardenWrap">
+      <canvas id="garden" width="760" height="560"></canvas>
+      <div id="messageBar"><span id="message">Memuat kebun…</span></div>
+      <div id="goalRow">
+        <div id="goalBar">🎯 Target hari ini: 0/30 koin</div>
+        <div id="goalTrack"><div id="goalFill"></div></div>
+        <button id="endDayBtn" type="button">🌙 Akhiri Hari (Enter)</button>
+      </div>
+      <p id="hints">Klik bedengan untuk memakai alat di tangan · 1–6 pilih benih · W penyiram · H panen · X sekop · Tab ganti alat · ←→↑↓ pindah bedengan · Spasi pakai alat · Enter akhiri hari</p>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>🧰 Alat di tangan</h2>
+        <div id="inHand">Di tangan: 💧 Penyiram</div>
+        <div id="toolPanel"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🌱 Inventaris Benih</h2>
+        <div id="seedList"></div>
+        <p class="panel-note">★ = musim favorit: harga panen ganda. Klik benih untuk memilih, “+ Beli” untuk membeli.</p>
+      </section>
+
+      <section class="panel">
+        <h2>🧺 Keranjang Panen</h2>
+        <div id="basketList"></div>
+      </section>
+
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
